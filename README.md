@@ -19,3 +19,9 @@ that needs to be considered in forward kinematics,
 but its position is a fixed task input, outside the ten optimized variables.
 
 `examples/task_001.json` illustrates the task input format.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
