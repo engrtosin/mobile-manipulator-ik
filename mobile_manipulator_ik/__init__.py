@@ -1,0 +1,1 @@
+"""Offline inverse kinematics for a planar mobile base and a seven-joint arm."""
