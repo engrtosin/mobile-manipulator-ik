@@ -1,0 +1,2264 @@
+{
+  "schema_version": 1,
+  "robot_name": "mobile_manip_preview",
+  "source": {
+    "filename": "robot_expanded.urdf",
+    "sha256": "2fb7e07701d5c29a363ca71de16b21b06cea5d9a9f6eaf5f1ef523fb05343a65"
+  },
+  "units": {
+    "distance": "m",
+    "angle": "rad"
+  },
+  "root_link": "base_link",
+  "tcp_link": "gripper_tcp",
+  "arm_joint_order": [
+    "joint_a1",
+    "joint_a2",
+    "joint_a3",
+    "joint_a4",
+    "joint_a5",
+    "joint_a6",
+    "joint_a7"
+  ],
+  "lift_driver_joint": "lift_0_lower_joint",
+  "tcp_chain": [
+    "base_link_joint",
+    "riser_link_joint",
+    "default_mount_joint",
+    "lift_0_plate_joint",
+    "lift_0_base_joint",
+    "lift_0_lower_joint",
+    "lift_0_upper_joint",
+    "lift_0_mount_joint",
+    "kuka_mount_plate_joint",
+    "iiwa_root_joint",
+    "iiwa_base_joint",
+    "joint_a1",
+    "joint_a2",
+    "joint_a3",
+    "joint_a4",
+    "joint_a5",
+    "joint_a6",
+    "joint_a7",
+    "joint_a7-tool0",
+    "camera_mount_joint",
+    "onrobot_quick_changer_mount_joint",
+    "onrobot_qc_gripper_joint",
+    "gripper_tcp_joint"
+  ],
+  "traversal_joint_order": [
+    "base_link_joint",
+    "axle_joint",
+    "front_rocker",
+    "front_left_wheel_joint",
+    "front_right_wheel_joint",
+    "rear_rocker",
+    "rear_left_wheel_joint",
+    "rear_right_wheel_joint",
+    "front_cover_link_joint",
+    "front_lights_link_joint",
+    "imu_0_joint",
+    "left_side_cover_link_joint",
+    "rear_cover_link_joint",
+    "rear_lights_link_joint",
+    "right_side_cover_link_joint",
+    "riser_link_joint",
+    "default_mount_joint",
+    "aux_plate_mesh_joint",
+    "l_ant_collision_joint",
+    "r_ant_collision_joint",
+    "lift_0_plate_joint",
+    "lift_0_base_joint",
+    "cable_carrier_collision_joint",
+    "lift_0_lower_joint",
+    "lift_0_upper_joint",
+    "lift_0_mount_joint",
+    "kuka_mount_plate_joint",
+    "iiwa_root_joint",
+    "iiwa_base_joint",
+    "joint_a1",
+    "joint_a2",
+    "joint_a3",
+    "joint_a4",
+    "joint_a5",
+    "joint_a6",
+    "joint_a7",
+    "joint_a7-tool0",
+    "camera_mount_joint",
+    "camera_attachment_joint",
+    "camera_optical_joint",
+    "onrobot_quick_changer_mount_joint",
+    "onrobot_qc_gripper_joint",
+    "gripper_tcp_joint",
+    "onrobot_finger_joint",
+    "onrobot_left_inner_finger_joint",
+    "onrobot_left_inner_knuckle_joint",
+    "onrobot_right_inner_knuckle_joint",
+    "onrobot_right_outer_knuckle_joint",
+    "onrobot_right_inner_finger_joint",
+    "top_link_joint"
+  ],
+  "links": {
+    "base_link": {
+      "collision": []
+    },
+    "chassis_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0,
+              0,
+              0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://clearpath_platform_description/meshes/r100/body-collision.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "left_side_cover_link": {
+      "collision": []
+    },
+    "right_side_cover_link": {
+      "collision": []
+    },
+    "front_cover_link": {
+      "collision": []
+    },
+    "rear_cover_link": {
+      "collision": []
+    },
+    "front_lights_link": {
+      "collision": []
+    },
+    "rear_lights_link": {
+      "collision": []
+    },
+    "axle_link": {
+      "collision": []
+    },
+    "riser_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.035
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.7853981633974483
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.493,
+              0.493,
+              0.07
+            ]
+          }
+        }
+      ]
+    },
+    "top_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://clearpath_platform_description/meshes/r100/top.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "front_rocker_link": {
+      "collision": []
+    },
+    "front_left_wheel_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.0759,
+            "length": 0.079
+          }
+        }
+      ]
+    },
+    "front_right_wheel_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.0759,
+            "length": 0.079
+          }
+        }
+      ]
+    },
+    "rear_rocker_link": {
+      "collision": []
+    },
+    "rear_left_wheel_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.0759,
+            "length": 0.079
+          }
+        }
+      ]
+    },
+    "rear_right_wheel_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.0759,
+            "length": 0.079
+          }
+        }
+      ]
+    },
+    "imu_0_link": {
+      "collision": []
+    },
+    "default_mount": {
+      "collision": []
+    },
+    "lift_0_plate_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0075
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.2,
+              0.22,
+              0.015
+            ]
+          }
+        }
+      ]
+    },
+    "lift_0_base_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.24
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.1654,
+              0.1654,
+              0.48
+            ]
+          }
+        }
+      ]
+    },
+    "lift_0_lower_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.2415
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.1484,
+              0.1484,
+              0.483
+            ]
+          }
+        }
+      ]
+    },
+    "lift_0_upper_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.24500000000000005
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.129,
+              0.129,
+              0.4900000000000001
+            ]
+          }
+        }
+      ]
+    },
+    "lift_0_mount": {
+      "collision": []
+    },
+    "aux_plate_mesh": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.04,
+              0.0,
+              0.115
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.68,
+              0.79,
+              0.23
+            ]
+          }
+        }
+      ]
+    },
+    "cable_carrier_collision": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.08,
+              0.125,
+              0.25
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.12,
+              0.07,
+              0.56
+            ]
+          }
+        }
+      ]
+    },
+    "l_ant_collision": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.1
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.03,
+              0.03,
+              0.2
+            ]
+          }
+        }
+      ]
+    },
+    "r_ant_collision": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.1
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "box",
+            "size": [
+              0.03,
+              0.03,
+              0.2
+            ]
+          }
+        }
+      ]
+    },
+    "kuka_mount_plate": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0,
+              0,
+              0
+            ],
+            "rpy": [
+              0,
+              0,
+              0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://rb_description/meshes/kuka_plate.dae",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "iiwa_base": {
+      "collision": []
+    },
+    "link_0": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/base_link.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_1": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_1.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_2": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_2.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_3": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_3.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_4": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_4.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_5": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_5.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_6": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_6.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "link_7": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.07
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "file:///home/digifocus/mobile_manip_ws/install/iiwa_description/share/iiwa_description/meshes/lbr_iiwa_14_r820/collision/link_7_2.stl",
+            "scale": [
+              0.001,
+              0.001,
+              0.001
+            ]
+          }
+        }
+      ]
+    },
+    "tool0": {
+      "collision": []
+    },
+    "onrobot_quick_changer_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/adapters/quick_changer.stl",
+            "scale": [
+              0.001,
+              0.001,
+              0.001
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_base_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/base_hull.stl",
+            "scale": [
+              0.001,
+              0.001,
+              0.001
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_left_outer_knuckle": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/outer_knuckle.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_left_inner_knuckle": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/inner_knuckle.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_left_inner_finger": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/inner_finger.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_right_outer_knuckle": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/outer_knuckle.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_right_inner_knuckle": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/inner_knuckle.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "onrobot_right_inner_finger": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://onrobot_rg_description/meshes/rg6/collision/inner_finger.stl",
+            "scale": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        }
+      ]
+    },
+    "gripper_tcp": {
+      "collision": []
+    },
+    "camera_mount": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "mesh",
+            "filename": "package://mobile_manip_description/meshes/l515_mount.stl",
+            "scale": [
+              0.001,
+              0.001,
+              0.001
+            ]
+          }
+        }
+      ]
+    },
+    "camera_optical_frame": {
+      "collision": []
+    },
+    "camera_link": {
+      "collision": [
+        {
+          "name": null,
+          "origin": {
+            "xyz": [
+              -0.0085,
+              0.0,
+              0.0
+            ],
+            "rpy": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ]
+          },
+          "geometry": {
+            "type": "cylinder",
+            "radius": 0.0305,
+            "length": 0.026
+          }
+        }
+      ]
+    }
+  },
+  "joints": {
+    "base_link_joint": {
+      "type": "fixed",
+      "parent": "base_link",
+      "child": "chassis_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "right_side_cover_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "right_side_cover_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "left_side_cover_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "left_side_cover_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "front_cover_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "front_cover_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "rear_cover_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "rear_cover_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "front_lights_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "front_lights_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "rear_lights_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "rear_lights_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "axle_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "axle_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.05
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "riser_link_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "riser_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.22
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "top_link_joint": {
+      "type": "fixed",
+      "parent": "riser_link",
+      "child": "top_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.20500000000000002
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "front_rocker": {
+      "type": "fixed",
+      "parent": "axle_link",
+      "child": "front_rocker_link",
+      "origin": {
+        "xyz": [
+          0.319,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": {
+        "lower": -0.08726,
+        "upper": 0.08726,
+        "effort": 0.0,
+        "velocity": 0.0
+      },
+      "mimic": null
+    },
+    "front_left_wheel_joint": {
+      "type": "continuous",
+      "parent": "front_rocker_link",
+      "child": "front_left_wheel_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.27549999999999997,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": null,
+      "mimic": null
+    },
+    "front_right_wheel_joint": {
+      "type": "continuous",
+      "parent": "front_rocker_link",
+      "child": "front_right_wheel_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.27549999999999997,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": null,
+      "mimic": null
+    },
+    "rear_rocker": {
+      "type": "fixed",
+      "parent": "axle_link",
+      "child": "rear_rocker_link",
+      "origin": {
+        "xyz": [
+          -0.319,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": {
+        "lower": null,
+        "upper": null,
+        "effort": 0.0,
+        "velocity": 0.0
+      },
+      "mimic": null
+    },
+    "rear_left_wheel_joint": {
+      "type": "continuous",
+      "parent": "rear_rocker_link",
+      "child": "rear_left_wheel_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.27549999999999997,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": null,
+      "mimic": null
+    },
+    "rear_right_wheel_joint": {
+      "type": "continuous",
+      "parent": "rear_rocker_link",
+      "child": "rear_right_wheel_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.27549999999999997,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": null,
+      "mimic": null
+    },
+    "imu_0_joint": {
+      "type": "fixed",
+      "parent": "chassis_link",
+      "child": "imu_0_link",
+      "origin": {
+        "xyz": [
+          0.2085,
+          -0.2902,
+          0.1681
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "default_mount_joint": {
+      "type": "fixed",
+      "parent": "riser_link",
+      "child": "default_mount",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.07500000000000001
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "lift_0_plate_joint": {
+      "type": "fixed",
+      "parent": "default_mount",
+      "child": "lift_0_plate_link",
+      "origin": {
+        "xyz": [
+          0.29,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "lift_0_base_joint": {
+      "type": "fixed",
+      "parent": "lift_0_plate_link",
+      "child": "lift_0_base_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.015
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "lift_0_lower_joint": {
+      "type": "prismatic",
+      "parent": "lift_0_base_link",
+      "child": "lift_0_lower_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": 0.0,
+        "upper": 0.25,
+        "effort": 2000.0,
+        "velocity": 0.025
+      },
+      "mimic": null
+    },
+    "lift_0_upper_joint": {
+      "type": "prismatic",
+      "parent": "lift_0_lower_link",
+      "child": "lift_0_upper_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0225
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": 0.0,
+        "upper": 0.25,
+        "effort": 2000.0,
+        "velocity": 0.025
+      },
+      "mimic": {
+        "joint": "lift_0_lower_joint",
+        "multiplier": 1.0,
+        "offset": 0.0
+      }
+    },
+    "lift_0_mount_joint": {
+      "type": "fixed",
+      "parent": "lift_0_upper_link",
+      "child": "lift_0_mount",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.4900000000000001
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "aux_plate_mesh_joint": {
+      "type": "fixed",
+      "parent": "default_mount",
+      "child": "aux_plate_mesh",
+      "origin": {
+        "xyz": [
+          -0.087,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "cable_carrier_collision_joint": {
+      "type": "fixed",
+      "parent": "lift_0_base_link",
+      "child": "cable_carrier_collision",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "l_ant_collision_joint": {
+      "type": "fixed",
+      "parent": "aux_plate_mesh",
+      "child": "l_ant_collision",
+      "origin": {
+        "xyz": [
+          0.01,
+          -0.36,
+          0.226
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "r_ant_collision_joint": {
+      "type": "fixed",
+      "parent": "aux_plate_mesh",
+      "child": "r_ant_collision",
+      "origin": {
+        "xyz": [
+          0.01,
+          -0.12,
+          0.226
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "kuka_mount_plate_joint": {
+      "type": "fixed",
+      "parent": "lift_0_mount",
+      "child": "kuka_mount_plate",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          1.5708
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "iiwa_root_joint": {
+      "type": "fixed",
+      "parent": "kuka_mount_plate",
+      "child": "iiwa_base",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          -1.5707963267948966
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "iiwa_base_joint": {
+      "type": "fixed",
+      "parent": "iiwa_base",
+      "child": "link_0",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "joint_a1": {
+      "type": "revolute",
+      "parent": "link_0",
+      "child": "link_1",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": -2.9668,
+        "upper": 2.9668,
+        "effort": 320.0,
+        "velocity": 1.4834
+      },
+      "mimic": null
+    },
+    "joint_a2": {
+      "type": "revolute",
+      "parent": "link_1",
+      "child": "link_2",
+      "origin": {
+        "xyz": [
+          -0.00043624,
+          0.0,
+          0.36
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -2.0942,
+        "upper": 2.0942,
+        "effort": 320.0,
+        "velocity": 1.4834
+      },
+      "mimic": null
+    },
+    "joint_a3": {
+      "type": "revolute",
+      "parent": "link_2",
+      "child": "link_3",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": -2.9668,
+        "upper": 2.9668,
+        "effort": 176.0,
+        "velocity": 1.7452
+      },
+      "mimic": null
+    },
+    "joint_a4": {
+      "type": "revolute",
+      "parent": "link_3",
+      "child": "link_4",
+      "origin": {
+        "xyz": [
+          0.00043624,
+          0.0,
+          0.42
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -2.0942,
+        "upper": 2.0942,
+        "effort": 176.0,
+        "velocity": 1.3089
+      },
+      "mimic": null
+    },
+    "joint_a5": {
+      "type": "revolute",
+      "parent": "link_4",
+      "child": "link_5",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": -2.9668,
+        "upper": 2.9668,
+        "effort": 110.0,
+        "velocity": 2.2688
+      },
+      "mimic": null
+    },
+    "joint_a6": {
+      "type": "revolute",
+      "parent": "link_5",
+      "child": "link_6",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.4
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -2.0942,
+        "upper": 2.0942,
+        "effort": 40.0,
+        "velocity": 2.356
+      },
+      "mimic": null
+    },
+    "joint_a7": {
+      "type": "revolute",
+      "parent": "link_6",
+      "child": "link_7",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "limits": {
+        "lower": -3.0541,
+        "upper": 3.0541,
+        "effort": 40.0,
+        "velocity": 2.356
+      },
+      "mimic": null
+    },
+    "joint_a7-tool0": {
+      "type": "fixed",
+      "parent": "link_7",
+      "child": "tool0",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.154
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "onrobot_quick_changer_mount_joint": {
+      "type": "fixed",
+      "parent": "camera_mount",
+      "child": "onrobot_quick_changer_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.009
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "onrobot_finger_joint": {
+      "type": "revolute",
+      "parent": "onrobot_base_link",
+      "child": "onrobot_left_outer_knuckle",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.024112,
+          0.120713
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.628319,
+        "upper": 0.628319,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": null
+    },
+    "onrobot_left_inner_knuckle_joint": {
+      "type": "revolute",
+      "parent": "onrobot_base_link",
+      "child": "onrobot_left_inner_knuckle",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.01272,
+          0.1434
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.628319,
+        "upper": 0.628319,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": {
+        "joint": "onrobot_finger_joint",
+        "multiplier": -1.0,
+        "offset": 0.0
+      }
+    },
+    "onrobot_left_inner_finger_joint": {
+      "type": "revolute",
+      "parent": "onrobot_left_outer_knuckle",
+      "child": "onrobot_left_inner_finger",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.047334999999999995,
+          0.064495
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.872665,
+        "upper": 0.872665,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": {
+        "joint": "onrobot_finger_joint",
+        "multiplier": 1.0,
+        "offset": 0.0
+      }
+    },
+    "onrobot_right_outer_knuckle_joint": {
+      "type": "revolute",
+      "parent": "onrobot_base_link",
+      "child": "onrobot_right_outer_knuckle",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.024112,
+          0.120713
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          3.141592653589793
+        ]
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.628319,
+        "upper": 0.628319,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": {
+        "joint": "onrobot_finger_joint",
+        "multiplier": -1.0,
+        "offset": 0.0
+      }
+    },
+    "onrobot_right_inner_knuckle_joint": {
+      "type": "revolute",
+      "parent": "onrobot_base_link",
+      "child": "onrobot_right_inner_knuckle",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.01272,
+          0.1434
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          -3.141592653589793
+        ]
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.628319,
+        "upper": 0.628319,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": {
+        "joint": "onrobot_finger_joint",
+        "multiplier": -1.0,
+        "offset": 0.0
+      }
+    },
+    "onrobot_right_inner_finger_joint": {
+      "type": "revolute",
+      "parent": "onrobot_right_outer_knuckle",
+      "child": "onrobot_right_inner_finger",
+      "origin": {
+        "xyz": [
+          0.0,
+          -0.047334999999999995,
+          0.064495
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "limits": {
+        "lower": -0.872665,
+        "upper": 0.872665,
+        "effort": 1000.0,
+        "velocity": 2.0
+      },
+      "mimic": {
+        "joint": "onrobot_finger_joint",
+        "multiplier": 1.0,
+        "offset": 0.0
+      }
+    },
+    "onrobot_qc_gripper_joint": {
+      "type": "fixed",
+      "parent": "onrobot_quick_changer_link",
+      "child": "onrobot_base_link",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0161
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "gripper_tcp_joint": {
+      "type": "fixed",
+      "parent": "onrobot_base_link",
+      "child": "gripper_tcp",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "camera_mount_joint": {
+      "type": "fixed",
+      "parent": "tool0",
+      "child": "camera_mount",
+      "origin": {
+        "xyz": [
+          0.0,
+          0.0,
+          -0.003
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "camera_optical_joint": {
+      "type": "fixed",
+      "parent": "camera_mount",
+      "child": "camera_optical_frame",
+      "origin": {
+        "xyz": [
+          0.105,
+          0.0,
+          0.023
+        ],
+        "rpy": [
+          0.0,
+          0.0,
+          1.570796
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    },
+    "camera_attachment_joint": {
+      "type": "fixed",
+      "parent": "camera_mount",
+      "child": "camera_link",
+      "origin": {
+        "xyz": [
+          0.09,
+          0.0,
+          0.0245
+        ],
+        "rpy": [
+          3.141592653589793,
+          -1.5707963267948966,
+          0.0
+        ]
+      },
+      "axis": null,
+      "limits": null,
+      "mimic": null
+    }
+  }
+}

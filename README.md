@@ -20,6 +20,17 @@ but its position is a fixed task input, outside the ten optimized variables.
 
 `examples/task_001.json` illustrates the task input format.
 
+## Robot model
+
+`models/ridgeback_iiwa.json` describes the Ridgeback–iiwa kinematic chain
+from `base_link` to `gripper_tcp`, including joint axes, limits, and the
+lift’s mimic relationship. This was generated from a URDF extractor.
+
+To adapt the project to another mobile manipulator, use its URDF and set
+the base link, TCP link, and arm joint order. Configure any auxiliary
+joints held fixed during IK, such as the lift. If the base has different
+motion constraints, update the base kinematics and Jacobian accordingly.
+
 ## Tests
 
 ```bash
