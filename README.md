@@ -31,8 +31,15 @@ the base link, TCP link, and arm joint order. Configure any auxiliary
 joints held fixed during IK, such as the lift. If the base has different
 motion constraints, update the base kinematics and Jacobian accordingly.
 
+## Forward kinematics
+
+Forward kinematics computes the world pose of `gripper_tcp` from the
+planar base pose, the seven arm joint angles, and the fixed lift position.
+The implementation chains homogeneous transforms from the expanded URDF.
+
 ## Tests
 
 ```bash
 python -m unittest discover -s tests -v
+python -m pip install -r requirements.txt
 ```
