@@ -62,6 +62,9 @@ arm joints together. The pose error is the SE(3) logarithm of the target
 relative to the current TCP. Backtracking reduces the step until FK
 confirms that the error decreases.
 
+The solver takes one initial guess and enforces task-defined base bounds
+and URDF arm joint limits. Each trial step is projected into those limits
+before forward kinematics evaluates it.
 The solver returns the final configuration, achieved TCP pose,
 position and orientation errors, and convergence status. The default
 tolerances are 1 mm and 0.5°.
