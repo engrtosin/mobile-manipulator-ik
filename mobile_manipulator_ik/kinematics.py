@@ -36,6 +36,12 @@ def joint_motion(joint, position):
 
 def forward_kinematics(model, configuration, lift_m):
     """Return the transform that maps TCP coordinates into world coordinates."""
+    world_tcp, _ = evaluate_chain(model, configuration, lift_m)
+    return world_tcp
+
+
+def evaluate_chain(model, configuration, lift_m):
+    """Return the world TCP pose and the pre-motion arm joint poses."""
     q = np.asarray(configuration, dtype=float)
     if q.shape != (len(CONFIGURATION_ORDER),) or not np.isfinite(q).all():
         raise ValueError("Expected 10 finite configuration values")
@@ -43,16 +49,24 @@ def forward_kinematics(model, configuration, lift_m):
         raise ValueError("Lift position must be finite")
 
     x, y, yaw = q[:3]
-    world_tcp = transform([x, y, 0.0], Rotation.from_euler("z", yaw).as_matrix())
+    world_link = transform(
+        [x, y, 0.0], Rotation.from_euler("z", yaw).as_matrix()
+    )
 
-    positions = dict(zip(model["arm_joint_order"], q[3:], strict=True))
+    arm_order = model["arm_joint_order"]
+    positions = dict(zip(arm_order, q[3:], strict=True))
     positions[model["lift_driver_joint"]] = lift_m
+    arm_joints = set(arm_order)
+    arm_frames = {}
 
     for name in model["tcp_chain"]:
         joint = model["joints"][name]
         origin = joint["origin"]
         origin_rotation = Rotation.from_euler("xyz", origin["rpy"]).as_matrix()
-        parent_joint = transform(origin["xyz"], origin_rotation)
+        world_joint = world_link @ transform(origin["xyz"], origin_rotation)
+
+        if name in arm_joints:
+            arm_frames[name] = world_joint
 
         mimic = joint["mimic"]
         if mimic is not None:
@@ -61,6 +75,6 @@ def forward_kinematics(model, configuration, lift_m):
             )
 
         position = 0.0 if joint["type"] == "fixed" else positions[name]
-        world_tcp = world_tcp @ parent_joint @ joint_motion(joint, position)
+        world_link = world_joint @ joint_motion(joint, position)
 
-    return world_tcp
+    return world_link, arm_frames

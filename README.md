@@ -37,6 +37,22 @@ Forward kinematics computes the world pose of `gripper_tcp` from the
 planar base pose, the seven arm joint angles, and the fixed lift position.
 The implementation chains homogeneous transforms from the expanded URDF.
 
+## Combined base–arm Jacobian
+
+The analytical \(6 \times 10\) body Jacobian maps rates of the three
+planar base variables and seven arm joints to TCP velocity. The first
+three rows are angular velocity and the last three are linear velocity
+at the TCP origin, both expressed in TCP coordinates.
+
+Base X and Y contribute pure translations. Base yaw and the arm joints
+contribute rotation about their respective axes. For each rotational
+column, the TCP's linear velocity comes from the cross product of the
+axis and the offset from the joint pivot to the TCP. The lift stays fixed
+during IK and affects the geometry through FK.
+
+The tests verify all ten analytical columns using central finite
+differences of forward kinematics.
+
 ## Tests
 
 ```bash
