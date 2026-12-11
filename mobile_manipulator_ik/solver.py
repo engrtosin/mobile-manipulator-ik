@@ -74,7 +74,8 @@ def configuration_bounds(model, base_bounds):
 
 
 def solve_ik(model, target, initial_guess, lift_m, *, base_bounds,
-             max_iterations=160, damping=0.08, position_tolerance_m=0.001,
+             fixed_base=False, max_iterations=160, damping=0.08,
+             position_tolerance_m=0.001,
              orientation_tolerance_rad=np.deg2rad(0.5)):
     """Find a bounded configuration that reaches the desired world TCP pose."""
     target = np.asarray(target, dtype=float)
@@ -100,6 +101,8 @@ def solve_ik(model, target, initial_guess, lift_m, *, base_bounds,
     configuration_scale = np.array(
         [0.10, 0.10, np.deg2rad(15)] + [np.deg2rad(30)] * 7
     )
+    active = slice(3, None) if fixed_base else slice(None)
+    active_scale = configuration_scale[active]
     task_scale = np.array([np.deg2rad(15)] * 3 + [0.10] * 3)
     damping_matrix = damping**2 * np.eye(6)
 
@@ -113,20 +116,25 @@ def solve_ik(model, target, initial_guess, lift_m, *, base_bounds,
         if iteration == max_iterations:
             break
 
-        jacobian = body_jacobian(model, q, lift_m)
-        scaled_jacobian = jacobian * configuration_scale / task_scale[:, None]
+        jacobian = body_jacobian(model, q, lift_m)[:, active]
+        scaled_jacobian = jacobian * active_scale / task_scale[:, None]
         scaled_error = error / task_scale
         step = scaled_jacobian.T @ np.linalg.solve(
             scaled_jacobian @ scaled_jacobian.T + damping_matrix,
             scaled_error,
         )
         step /= max(1.0, np.max(np.abs(step)))
-        step *= configuration_scale
+        step *= active_scale
 
         current_cost = np.linalg.norm(scaled_error)
         for backtrack in range(20):
             # Evaluate the projected pose that the solver can actually accept.
-            trial = np.clip(q + 0.5**backtrack * step, lower, upper)
+            trial = q.copy()
+            trial[active] = np.clip(
+                q[active] + 0.5**backtrack * step,
+                lower[active],
+                upper[active],
+            )
             trial_tcp = forward_kinematics(model, trial, lift_m)
             trial_error, _, _ = pose_error(trial_tcp, target)
             if np.linalg.norm(trial_error / task_scale) < current_cost - 1e-10:

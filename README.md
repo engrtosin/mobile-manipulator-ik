@@ -69,6 +69,9 @@ The solver returns the final configuration, achieved TCP pose,
 position and orientation errors, and convergence status. The default
 tolerances are 1 mm and 0.5°.
 
+Pass `fixed_base=True` to hold the initial base pose and solve using
+only the seven arm joints. The default solves for the base and arm together.
+
 ## Tests
 
 ```bash

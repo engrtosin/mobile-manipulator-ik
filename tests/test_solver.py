@@ -72,3 +72,25 @@ class SolverTests(unittest.TestCase):
 
         self.assertFalse(result.success)
         self.assertTrue(any(np.isclose(x, 0.01) for x in evaluated))
+    
+    def test_fixed_base_converges_without_moving_base(self):
+        lift_m = 0.002
+        reference = np.array(
+            [0.36, -0.80, 1.50, 0.2, -0.7, 0.3, 1.3, -0.2, 0.6, 0.1]
+        )
+        target = forward_kinematics(self.model, reference, lift_m)
+        guess = reference.copy()
+        guess[3:] += [-0.10, 0.06, -0.08, 0.09, 0.07, -0.05, 0.04]
+
+        result = solve_ik(
+            self.model, target, guess, lift_m,
+            base_bounds=BASE_BOUNDS, fixed_base=True,
+        )
+
+        self.assertTrue(result.success, result.message)
+        self.assertGreater(result.iterations, 0)
+        np.testing.assert_array_equal(result.configuration[:3], guess[:3])
+        achieved = forward_kinematics(self.model, result.configuration, lift_m)
+        _, position_error, orientation_error = pose_error(achieved, target)
+        self.assertLessEqual(position_error, 0.001)
+        self.assertLessEqual(orientation_error, np.deg2rad(0.5))
