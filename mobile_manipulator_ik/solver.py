@@ -1,4 +1,4 @@
-"""Single-seed whole-body inverse kinematics."""
+"""Bounded, single-seed whole-body inverse kinematics."""
 
 from dataclasses import dataclass
 
@@ -36,24 +36,47 @@ def pose_error(current, target):
         [-y, x, 0.0],
     ])
 
-    # The inverse SO(3) left Jacobian gives the translational part of log(T).
-    # We use the series near zero to avoid subtracting nearly equal numbers.
+    # Use the series near zero to avoid subtracting nearly equal numbers.
     if angle < 1e-5:
         coefficient = 1.0 / 12.0 + angle**2 / 720.0
     else:
         coefficient = (
             1.0 - 0.5 * angle / np.tan(0.5 * angle)
         ) / angle**2
+
     inverse_left_jacobian = np.eye(3) - 0.5 * skew + coefficient * (skew @ skew)
     linear = inverse_left_jacobian @ relative_position
-
     return np.r_[angular, linear], float(np.linalg.norm(position_delta_world)), float(angle)
 
 
-def solve_ik(model, target, initial_guess, lift_m, *, max_iterations=160,
-             damping=0.08, position_tolerance_m=0.001,
+def configuration_bounds(model, base_bounds):
+    """Return lower and upper limits in base-then-arm order."""
+    base = np.asarray(base_bounds, dtype=float)
+    if base.shape != (3, 2):
+        raise ValueError("Expected lower and upper bounds for base X, Y, and yaw")
+
+    arm = []
+    for name in model["arm_joint_order"]:
+        limits = model["joints"][name].get("limits")
+        if not limits or "lower" not in limits or "upper" not in limits:
+            raise ValueError(f"Missing position limits for arm joint {name}")
+        arm.append([limits["lower"], limits["upper"]])
+
+    arm = np.asarray(arm, dtype=float)
+    if arm.shape != (7, 2):
+        raise ValueError("Expected position limits for seven arm joints")
+
+    bounds = np.vstack((base, arm))
+    if not np.isfinite(bounds).all() or np.any(bounds[:, 0] >= bounds[:, 1]):
+        raise ValueError("Each bound must have finite lower < upper")
+
+    return bounds[:, 0], bounds[:, 1]
+
+
+def solve_ik(model, target, initial_guess, lift_m, *, base_bounds,
+             max_iterations=160, damping=0.08, position_tolerance_m=0.001,
              orientation_tolerance_rad=np.deg2rad(0.5)):
-    """Find one configuration that reaches the desired world TCP pose."""
+    """Find a bounded configuration that reaches the desired world TCP pose."""
     target = np.asarray(target, dtype=float)
     if target.shape != (4, 4) or not np.isfinite(target).all():
         raise ValueError("Target must be a finite 4 x 4 transform")
@@ -62,11 +85,18 @@ def solve_ik(model, target, initial_guess, lift_m, *, max_iterations=160,
             or not np.allclose(rotation.T @ rotation, np.eye(3), atol=1e-8)
             or not np.isclose(np.linalg.det(rotation), 1.0, atol=1e-8)):
         raise ValueError("Target must be a proper rigid transform")
+
     settings = [damping, position_tolerance_m, orientation_tolerance_rad]
     if max_iterations < 0 or not np.isfinite(settings).all() or min(settings) <= 0:
         raise ValueError("Invalid IK iteration, damping, or tolerance settings")
 
     q = np.array(initial_guess, dtype=float, copy=True)
+    lower, upper = configuration_bounds(model, base_bounds)
+    if q.shape != lower.shape or not np.isfinite(q).all():
+        raise ValueError("Expected 10 finite configuration values")
+    if np.any((q < lower) | (q > upper)):
+        raise ValueError("Initial guess is outside the configuration bounds")
+
     configuration_scale = np.array(
         [0.10, 0.10, np.deg2rad(15)] + [np.deg2rad(30)] * 7
     )
@@ -95,7 +125,8 @@ def solve_ik(model, target, initial_guess, lift_m, *, max_iterations=160,
 
         current_cost = np.linalg.norm(scaled_error)
         for backtrack in range(20):
-            trial = q + 0.5**backtrack * step
+            # Evaluate the projected pose that the solver can actually accept.
+            trial = np.clip(q + 0.5**backtrack * step, lower, upper)
             trial_tcp = forward_kinematics(model, trial, lift_m)
             trial_error, _, _ = pose_error(trial_tcp, target)
             if np.linalg.norm(trial_error / task_scale) < current_cost - 1e-10:
