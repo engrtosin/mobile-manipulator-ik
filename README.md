@@ -72,6 +72,24 @@ tolerances are 1 mm and 0.5°.
 Pass `fixed_base=True` to hold the initial base pose and solve using
 only the seven arm joints. The default solves for the base and arm together.
 
+## Run a task
+
+```bash
+python solve_task.py examples/task_001.json --output /tmp/sol_task_001.json
+```
+
+The runner tries every initial guess in the task JSON and saves one result
+per seed. It selects the converged result with the smallest TCP position
+error, using orientation error to break ties. If no seed converges, it
+still saves the report with `selected_seed_index: null` and exits with
+code `2`.
+
+Add `--fixed-base` to hold the base at each seed's starting pose and solve
+using only the arm joints. Use the same starting base pose across seeds
+to compare results at one parked position.
+
+The report contains IK results only, with no collision checking.
+
 ## Tests
 
 ```bash
