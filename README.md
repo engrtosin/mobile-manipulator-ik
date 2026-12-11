@@ -53,6 +53,19 @@ during IK and affects the geometry through FK.
 The tests verify all ten analytical columns using central finite
 differences of forward kinematics.
 
+## Inverse kinematics
+
+`solve_ik()` takes a desired world-frame TCP pose, one initial
+configuration, and a fixed lift position. It uses the combined body
+Jacobian and scaled damped least squares to update the base pose and
+arm joints together. The pose error is the SE(3) logarithm of the target
+relative to the current TCP. Backtracking reduces the step until FK
+confirms that the error decreases.
+
+The solver returns the final configuration, achieved TCP pose,
+position and orientation errors, and convergence status. The default
+tolerances are 1 mm and 0.5°.
+
 ## Tests
 
 ```bash
